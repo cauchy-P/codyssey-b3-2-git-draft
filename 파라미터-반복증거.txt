@@ -1,0 +1,67 @@
+Gemini 실제 호출; 임시 Git 저장소 sample.txt 합성 변경; PR 생성; max-tokens=1024. 출력의 차이는 확률적이며 온도만의 인과나 고정 재현을 보장하지 않음.
+
+반복 1, temperature=0.3, 종료코드=0, 출력 길이=577
+--- PR ---
+Update sample text from before to after
+## Why
+* The sample content needs to be updated to reflect the latest changes.
+* Ensures the tracked text matches the current requirements.
+
+## What
+* Modified `sample.txt` to change the content from "before" to "after".
+
+## How to Test
+* Run `git status` to verify `sample.txt` is listed as modified.
+* Run `git diff` to confirm the line changed from `-before` to `+after`.
+* Unverified test: Integration with downstream services consuming `sample.txt` (requires manual execution in the target environment).
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+
+반복 1, temperature=0.8, 종료코드=0, 출력 길이=568
+--- PR ---
+Update sample text content from before to after
+## Why
+* The sample content needed to be updated to reflect the latest changes.
+* To demonstrate and verify simple text modification tracking in git.
+
+## What
+* Changed the text in `sample.txt` from "before" to "after".
+
+## How to Test
+* Run `git status` to verify that `sample.txt` is listed as modified.
+* Run `git diff` to verify the exact change replaces "before" with "after".
+* *Note: Automated unit tests for this sample file are unverified as none currently exist in the repository.*
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+
+반복 2, temperature=0.3, 종료코드=0, 출력 길이=497
+--- PR ---
+Update sample.txt content from before to after
+## Why
+* The sample text file needs to be updated to reflect the new expected value.
+
+## What
+* Changed the content of `sample.txt` from "before" to "after".
+
+## How to Test
+* Run `git status` to verify `sample.txt` is modified. (Unverified: cannot run terminal commands directly in this environment).
+* Run `git diff` to verify the exact change from `before` to `after`. (Unverified: based on provided diff output only).
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+
+반복 2, temperature=0.8, 종료코드=0, 출력 길이=553
+--- PR ---
+Update sample text content from before to after
+## Why
+* The sample text file contained outdated placeholder text that needed to be updated to the new value.
+
+## What
+* Changed the content of `sample.txt` from "before" to "after".
+
+## How to Test
+* Run `git status` to verify that `sample.txt` is listed as modified.
+* Run `git diff` to verify the content change matches the expected replacement of "before" with "after".
+* *Note: Automated unit tests for this content change are unverified as none exist in the repository.*
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+
