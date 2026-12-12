@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
 from unittest.mock import patch
 import main
 
@@ -102,6 +103,9 @@ class DraftTests(unittest.TestCase):
             self.assertEqual(main.main(['commit']), 1)
         with patch('urllib.request.urlopen', side_effect=OSError('network unavailable')):
             with self.assertRaises(OSError):
+                main.generate('key', 'https://example.invalid', 'model', 0.3, 100, 'commit', 'status', 'diff')
+        with patch('urllib.request.urlopen', side_effect=urllib.error.URLError('unavailable')):
+            with self.assertRaisesRegex(ValueError, '네트워크 연결 실패'):
                 main.generate('key', 'https://example.invalid', 'model', 0.3, 100, 'commit', 'status', 'diff')
 
 

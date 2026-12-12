@@ -51,8 +51,10 @@ def generate(key, endpoint, model, temperature, max_tokens, mode, status, diff):
         return ''.join(part.get('text', '') for part in data['candidates'][0]['content']['parts']).strip()
     except urllib.error.HTTPError as exc:
         raise ValueError(f'API 요청 실패: HTTP {exc.code}') from exc
-    except (urllib.error.URLError, TimeoutError, KeyError, IndexError, TypeError, ValueError) as exc:
-        raise ValueError(f'API 요청 또는 응답 처리 실패: {type(exc).__name__}') from exc
+    except (urllib.error.URLError, TimeoutError) as exc:
+        raise ValueError('API 네트워크 연결 실패 또는 시간 초과: 네트워크 상태를 확인하세요.') from exc
+    except (KeyError, IndexError, TypeError, ValueError) as exc:
+        raise ValueError(f'API 응답 형식 오류: {type(exc).__name__}') from exc
 
 
 def format_draft(text, mode):
