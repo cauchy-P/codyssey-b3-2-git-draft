@@ -123,6 +123,9 @@ def main(argv=None):
             return 0
         if not diff:
             raise ValueError('추적 중인 파일의 diff가 없습니다. 새 파일은 먼저 git add 하세요.')
+        print('--- 변경된 파일 (git status) ---')
+        print(status, end='' if status.endswith('\n') else '\n')
+        print(f'--- 수집한 diff: {len(diff.splitlines())}줄 ---')
         if args.safe_mode:
             status, diff = limited_context(status, diff)
         print('주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.', file=sys.stderr)

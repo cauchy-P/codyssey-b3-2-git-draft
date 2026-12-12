@@ -1,0 +1,78 @@
+Gemini 실제 호출; 임시 Git 저장소 sample.txt 합성 변경; PR 생성; temperature=0.3. 길이는 요청 상한을 변경한 결과이나 생성의 변동성이 있으므로 일반적 방향을 보장하지 않음.
+
+반복 1, max-tokens=256, 종료코드=0, 출력 길이=549
+--- 변경된 파일 (git status) ---
+ M sample.txt
+--- 수집한 diff: 7줄 ---
+--- PR ---
+Update Sample Text Content
+## Why
+* The sample text needed to be updated from "before" to "after" to reflect the latest changes.
+
+## What
+* Modified `sample.txt` to replace the word "before" with "after".
+
+## How to Test
+* Run `git status` to verify `sample.txt` is modified.
+* Run `git diff` to confirm the change shows `-before` and `+after`.
+* Unverified test: Automated integration tests verifying downstream consumers of `sample.txt` have not been run.
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+
+반복 1, max-tokens=1024, 종료코드=0, 출력 길이=574
+--- 변경된 파일 (git status) ---
+ M sample.txt
+--- 수집한 diff: 7줄 ---
+--- PR ---
+Update Sample Text Content
+## Why
+* The sample text needed to be updated from "before" to "after" to reflect the latest changes.
+
+## What
+* Modified `sample.txt` replacing the line "before" with "after".
+
+## How to Test
+* Run `git status` to verify `sample.txt` is modified.
+* Run `git diff` to verify the content change matches the expected diff.
+* *Unverified test:* Manual execution of any downstream application consuming `sample.txt` (not possible to test in this environment).
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+
+반복 2, max-tokens=256, 종료코드=0, 출력 길이=653
+--- 변경된 파일 (git status) ---
+ M sample.txt
+--- 수집한 diff: 7줄 ---
+--- PR ---
+Update sample.txt content from before to after
+## Why
+* The sample text file contained outdated placeholder text that needed to be updated to the correct value.
+
+## What
+* Changed the text inside `sample.txt` from "before" to "after".
+
+## How to Test
+* Run `git status` to verify `sample.txt` is modified (unverified test: depends on local repository state).
+* Run `git diff` to confirm the line changed from `-before` to `+after` (unverified test: depends on local workspace execution).
+* Open `sample.txt` directly to ensure it contains only the word "after".
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+
+반복 2, max-tokens=1024, 종료코드=0, 출력 길이=574
+--- 변경된 파일 (git status) ---
+ M sample.txt
+--- 수집한 diff: 7줄 ---
+--- PR ---
+Update sample.txt content from before to after
+## Why
+* The sample text file contained outdated placeholder text that needed to be updated to reflect the correct state.
+
+## What
+* Modified `sample.txt` to replace the word "before" with "after".
+
+## How to Test
+* Run `git status` to verify `sample.txt` is modified.
+* Run `git diff` to confirm the change shows `-before` and `+after`.
+* Unverified test: Automated downstream pipeline verification (not executed in this environment).
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+

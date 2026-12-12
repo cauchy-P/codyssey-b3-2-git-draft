@@ -48,6 +48,7 @@ class DraftTests(unittest.TestCase):
                  contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(main.main([mode, '--model', 'test-model', '--temperature', '0.7', '--max-tokens', '200']), 0)
             self.assertIn('A title', stdout.getvalue())
+            self.assertIn(' M file', stdout.getvalue())
             self.assertEqual(generate.call_args.args[3:5], (0.7, 200))
             if mode == 'pr':
                 self.assertIn('## How to Test\n- 확인 필요:', stdout.getvalue())
