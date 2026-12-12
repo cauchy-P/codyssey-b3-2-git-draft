@@ -1,0 +1,43 @@
+실제 Gemini 호출; 임시 저장소 sample.txt: before → after; 제한 모드; 키는 기록하지 않음.
+
+명령: commit, temperature=0.3, max-tokens=1024
+종료코드: 0
+--- COMMIT ---
+Update sample.txt content from before to after
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+
+명령: pr, temperature=0.3, max-tokens=1024
+종료코드: 0
+--- PR ---
+Update sample text content from before to after
+## Why
+* The sample text file needs to be updated to reflect the new state ("after" instead of "before").
+
+## What
+* Modified `sample.txt` to change its content from `before` to `after`.
+
+## How to Test
+* Run `git status` to verify `sample.txt` is marked as modified.
+* Run `git diff` to confirm the change from `-before` to `+after`.
+* *Unverified test*: Execution of downstream application logic relying on `sample.txt` content (requires manual verification in the target environment).
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+
+명령: pr, temperature=0.8, max-tokens=1024
+종료코드: 0
+--- PR ---
+Update sample text content from before to after
+## Why
+* The sample text file contained outdated content (`before`) that needed to be replaced with the updated state (`after`).
+
+## What
+* Modified `sample.txt` to change the single line text from "before" to "after".
+
+## How to Test
+* Run `git status` to verify that `sample.txt` is listed as modified.
+* Run `git diff` to confirm the line content changed from `-before` to `+after`.
+* *Unverified test:* Execute any dependent applications or scripts that consume `sample.txt` to ensure they handle the new "after" value correctly.
+----------------
+주의: 전송 전 변경 내용의 민감정보를 직접 확인하세요.
+
