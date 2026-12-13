@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .env
 keys.txt
+
+# Local test files
+/tests/test_main.py
+/tests/__pycache__/

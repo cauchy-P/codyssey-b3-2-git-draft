@@ -1,7 +1,7 @@
 {
   "description": "B3-2 자동 검증을 대화 종료 전 확인합니다.",
   "hooks": {
-    "Stop": [{"hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/stop_guard.py\"", "timeout": 30}]}],
-    "SubagentStop": [{"hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/stop_guard.py\"", "timeout": 30}]}]
+    "Stop": [{"hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tests/stop_guard.py\"", "timeout": 30}]}],
+    "SubagentStop": [{"hooks": [{"type": "command", "command": "python3 \"$(git rev-parse --show-toplevel)/tests/stop_guard.py\"", "timeout": 30}]}]
   }
 }

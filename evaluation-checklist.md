@@ -1,6 +1,6 @@
 # 평가 확인 목록
 
-원본 체크리스트. 자동 테스트: `python3 -m unittest -v` (8개 통과). 실제 Gemini 호출: `run-evidence.txt`. 체크된 항목은 실행 증거 확인, 체크되지 않은 항목은 미확인이다.
+원본 체크리스트. 자동 테스트: `python3 -m unittest discover -s tests -v` (8개 통과). 실제 Gemini 호출: `run-evidence.txt`. 체크된 항목은 실행 증거 확인, 체크되지 않은 항목은 미확인이다.
 
 
 ### 항목 1

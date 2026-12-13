@@ -5,12 +5,12 @@ from pathlib import Path
 import subprocess
 import sys
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1]
 try:
     json.load(sys.stdin)
-    result = subprocess.run([sys.executable, '-m', 'unittest', '-q'], cwd=root,
+    result = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-q'], cwd=root,
                             capture_output=True, text=True, timeout=20)
-    failed = result.returncode != 0 or os.getenv('CODEX_HOOK_SELF_TEST_FAIL') == '1'
+    failed = not (root / 'tests' / 'test_main.py').is_file() or result.returncode != 0 or os.getenv('CODEX_HOOK_SELF_TEST_FAIL') == '1'
 except (OSError, ValueError, subprocess.TimeoutExpired):
     failed = True
 if failed:
